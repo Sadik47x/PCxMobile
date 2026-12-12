@@ -1,0 +1,25 @@
+{
+  "name": "pcxmobile",
+  "version": "1.0.0",
+  "description": "Offline local-network file and media transfer bridge between PC and Mobile browsers",
+  "main": "server.js",
+  "type": "module",
+  "author": "Sadik",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "open": "node server.js --open",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.2.5",
+    "@fontsource/nunito": "^5.2.5",
+    "archiver": "^8.0.0",
+    "express": "^5.1.0",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.1"
+  }
+}

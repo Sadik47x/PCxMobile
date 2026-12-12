@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC×Mobile — Fast, Free &amp; Offline File Transfer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='4' width='40' height='40' rx='14' fill='%23FFE79A' stroke='%233C2E28' stroke-width='3'/%3E%3Ccircle cx='18' cy='21' r='2.5' fill='%233C2E28'/%3E%3Ccircle cx='30' cy='21' r='2.5' fill='%233C2E28'/%3E%3Cpath d='M19 28c2.5 2.5 7.5 2.5 10 0' fill='none' stroke='%233C2E28' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/fonts/fredoka/latin-500.css" />
+  <link rel="stylesheet" href="/fonts/fredoka/latin-600.css" />
+  <link rel="stylesheet" href="/fonts/fredoka/latin-700.css" />
+  <link rel="stylesheet" href="/fonts/nunito/latin-500.css" />
+  <link rel="stylesheet" href="/fonts/nunito/latin-600.css" />
+  <link rel="stylesheet" href="/fonts/nunito/latin-700.css" />
+  <link rel="stylesheet" href="/fonts/nunito/latin-800.css" />
+  <link rel="stylesheet" href="/static/shared.css" />
+</head>
+<body>
+  <div class="site-shell" style="gap: 22px;">
+    <!-- Persistent 3-Page Navbar -->
+    <header id="shared-navbar"></header>
+
+    <!-- Clean Minimal Hero -->
+    <section class="card hero-card pop-in" style="padding: 36px 32px;">
+      <div>
+        <span class="pill pill-mint">
+          <span class="status-dot online"></span>
+          <span id="live-host-pill">Bridge Ready · Zero Internet</span>
+        </span>
+
+        <h1 class="hero-title" style="margin-top: 14px;">
+          Move Files Between PC &amp; Phone. Fast.
+        </h1>
+        <p class="hero-desc" style="margin-bottom: 22px;">
+          No cables, no cloud, no mobile app. Connect on the same Wi-Fi or Hotspot,
+          scan the QR code, and share photos, big movies, folders, or notes right away.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-mint" href="/transfer" style="font-size:1.05rem; padding:12px 24px;">
+            Open Transfer Studio →
+          </a>
+          <a class="btn btn-butter" href="/guide" style="font-size:0.98rem; padding:12px 20px;">
+            Setup Guide
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-art" style="padding: 22px;">
+        <svg viewBox="0 0 320 205" width="100%" fill="none" aria-hidden="true">
+          <ellipse cx="160" cy="176" rx="126" ry="15" fill="#FFFFFF" opacity="0.75"/>
+          <path d="M98 82c36-46 92-46 128 0" stroke="#3C2E28" stroke-width="3.5" stroke-dasharray="7 7" stroke-linecap="round"/>
+          <g transform="translate(143, 33)">
+            <rect x="0" y="0" width="34" height="34" rx="11" fill="#C8F4DF" stroke="#3C2E28" stroke-width="2.8"/>
+            <path d="M17 9v14M11 15l6-6 6 6" stroke="#3C2E28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(22, 64)">
+            <rect x="0" y="0" width="104" height="80" rx="18" fill="#FFFFFF" stroke="#3C2E28" stroke-width="3.2"/>
+            <rect x="12" y="12" width="80" height="48" rx="10" fill="#CDE9FF" stroke="#3C2E28" stroke-width="2.4"/>
+            <circle cx="38" cy="34" r="3.4" fill="#3C2E28"/>
+            <circle cx="66" cy="34" r="3.4" fill="#3C2E28"/>
+            <circle cx="30" cy="41" r="4" fill="#FF9EBB"/>
+            <circle cx="74" cy="41" r="4" fill="#FF9EBB"/>
+            <path d="M44 43c4 4.5 12 4.5 16 0" stroke="#3C2E28" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M38 80v16M66 80v16M25 96h54" stroke="#3C2E28" stroke-width="3.2" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(206, 52)">
+            <rect x="0" y="0" width="78" height="118" rx="20" fill="#FFD6E4" stroke="#3C2E28" stroke-width="3.2"/>
+            <rect x="10" y="14" width="58" height="82" rx="11" fill="#FFFFFF" stroke="#3C2E28" stroke-width="2.4"/>
+            <circle cx="30" cy="52" r="3" fill="#3C2E28"/>
+            <circle cx="48" cy="52" r="3" fill="#3C2E28"/>
+            <circle cx="23" cy="58" r="3.5" fill="#FF9EBB"/>
+            <circle cx="55" cy="58" r="3.5" fill="#FF9EBB"/>
+            <path d="M34 60c3 3.5 7 3.5 10 0" stroke="#3C2E28" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="39" cy="105" r="3.5" fill="#3C2E28"/>
+          </g>
+        </svg>
+        <div style="font-family:'Fredoka',sans-serif; font-size:0.9rem; font-weight:600;">
+          Android · iPhone · Windows PC
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal 4-Card Highlights -->
+    <section class="why-grid">
+      <article class="bento-tile">
+        <div class="tile-icon" style="background:var(--mint);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+        </div>
+        <h3>Zero Internet</h3>
+        <p>Works over Wi-Fi or Phone Hotspot with mobile data off.</p>
+      </article>
+
+      <article class="bento-tile">
+        <div class="tile-icon" style="background:var(--berry);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM19 14v7M14 21h3"/></svg>
+        </div>
+        <h3>QR Instant Pair</h3>
+        <p>No phone app to install — opens straight in browser.</p>
+      </article>
+
+      <article class="bento-tile">
+        <div class="tile-icon" style="background:var(--butter);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+        </div>
+        <h3>Big Files &amp; Folders</h3>
+        <p>Stream movies, ZIP folders, Pause/Resume &amp; preview media.</p>
+      </article>
+
+      <article class="bento-tile">
+        <div class="tile-icon" style="background:var(--sky);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="4"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </div>
+        <h3>100% Private</h3>
+        <p>Zero cloud servers. Guard shared Wi-Fi with PIN &amp; Approval.</p>
+      </article>
+    </section>
+
+    <!-- Shared Website Footer -->
+    <footer id="site-footer"></footer>
+  </div>
+
+  <script type="module">
+    import { initSiteChrome } from '/static/site-chrome.js';
+    initSiteChrome('home');
+
+    fetch('/api/status')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data) return;
+        const pill = document.getElementById('live-host-pill');
+        if (pill && data.hostName) {
+          const count = data.devices?.length || 0;
+          pill.textContent = count > 0
+            ? `${data.hostName} · ${count} Phone Connected`
+            : `${data.hostName} · Zero Internet Needed`;
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

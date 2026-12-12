@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide, Tips &amp; Privacy — PC×Mobile</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='4' width='40' height='40' rx='14' fill='%23FFE0C2' stroke='%233C2E28' stroke-width='3'/%3E%3Ccircle cx='18' cy='21' r='2.5' fill='%233C2E28'/%3E%3Ccircle cx='30' cy='21' r='2.5' fill='%233C2E28'/%3E%3Cpath d='M19 28c2.5 2.5 7.5 2.5 10 0' fill='none' stroke='%233C2E28' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/fonts/fredoka/latin-500.css" />
+  <link rel="stylesheet" href="/fonts/fredoka/latin-600.css" />
+  <link rel="stylesheet" href="/fonts/fredoka/latin-700.css" />
+  <link rel="stylesheet" href="/fonts/nunito/latin-500.css" />
+  <link rel="stylesheet" href="/fonts/nunito/latin-600.css" />
+  <link rel="stylesheet" href="/fonts/nunito/latin-700.css" />
+  <link rel="stylesheet" href="/fonts/nunito/latin-800.css" />
+  <link rel="stylesheet" href="/static/shared.css" />
+  <style>
+    .guide-hero {
+      background: linear-gradient(140deg, var(--peach) 0%, var(--butter) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 24px 26px;
+    }
+
+    .jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .step-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .faq-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--ink);
+      border-radius: 22px;
+      padding: 16px;
+    }
+
+    .faq-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+    }
+
+    .faq-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    @media (max-width: 1020px) {
+      .step-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 580px) {
+      .step-grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <!-- Persistent 3-Page Navbar -->
+    <header id="shared-navbar"></header>
+
+    <!-- Guide Banner -->
+    <section class="card guide-hero pop-in">
+      <div>
+        <span class="pill pill-butter">Setup &amp; Reference</span>
+        <h1 style="margin:10px 0 6px; font-size:clamp(1.6rem, 3vw, 2.3rem);">How to Use PC×Mobile</h1>
+        <p style="margin:0; font-size:0.96rem; font-weight:700; color:var(--ink-soft); max-width:60ch;">
+          Follow these steps on your PC and phone to start transferring files at local Wi-Fi speed.
+        </p>
+        <div class="jump-pills">
+          <a class="btn btn-sm btn-butter" href="#pc-steps">PC Steps</a>
+          <a class="btn btn-sm btn-berry" href="#phone-steps">Phone Steps</a>
+          <a class="btn btn-sm btn-sky" href="#troubleshooting">Firewall &amp; Speed FAQ</a>
+          <a class="btn btn-sm btn-mint" href="#legal-info">Privacy &amp; Terms</a>
+        </div>
+      </div>
+      <a class="btn btn-mint" href="/transfer" style="padding:12px 22px;">Go to Transfer Studio →</a>
+    </section>
+
+    <!-- Desktop PC Steps -->
+    <section id="pc-steps" class="card">
+      <div class="section-heading" style="margin-bottom:14px;">
+        <div>
+          <h2>1. On Your Desktop / Laptop (PC)</h2>
+          <p>Pair your phone and share files or whole folders.</p>
+        </div>
+        <span class="pill pill-butter">PC Host</span>
+      </div>
+
+      <div class="step-grid-4">
+        <div class="guide-step">
+          <span class="guide-num">1</span>
+          <h4>Connect Wi-Fi or Hotspot</h4>
+          <p>Keep both PC and phone on the same Wi-Fi router, or turn on your phone Hotspot (mobile data can stay off) and connect your PC to it.</p>
+        </div>
+        <div class="guide-step">
+          <span class="guide-num">2</span>
+          <h4>Allow Windows Firewall</h4>
+          <p>If Windows Defender Firewall prompts on first run, click <strong>Allow access</strong> so your phone can reach the local transfer address.</p>
+        </div>
+        <div class="guide-step">
+          <span class="guide-num">3</span>
+          <h4>Share Files or PC Drives</h4>
+          <p>Drop files or folders in <strong>Transfer Studio</strong>, paste screenshots with <strong>Ctrl+V</strong>, or click <strong>Browse PC Drives</strong> for large videos without copying.</p>
+        </div>
+        <div class="guide-step">
+          <span class="guide-num">4</span>
+          <h4>Browser Downloads</h4>
+          <p>Files sent from your phone appear under <strong>From Mobile</strong> and automatically save to your browser's default <strong>Downloads</strong> folder.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phone Steps -->
+    <section id="phone-steps" class="card">
+      <div class="section-heading" style="margin-bottom:14px;">
+        <div>
+          <h2>2. On Your Smartphone (Android / iPhone)</h2>
+          <p>No app installation required — works inside Chrome or Safari.</p>
+        </div>
+        <span class="pill pill-berry">Mobile Browser</span>
+      </div>
+
+      <div class="step-grid-4">
+        <div class="guide-step">
+          <span class="guide-num">1</span>
+          <h4>Scan the QR Code</h4>
+          <p>Point your phone camera at the QR code on the PC screen and open the link. Confirm the connection on the PC approval popup.</p>
+        </div>
+        <div class="guide-step">
+          <span class="guide-num">2</span>
+          <h4>Pick Files or Camera Snap</h4>
+          <p>Tap <strong>Pick Photos, Videos or Files</strong> to queue multiple items, or tap <strong>Camera Snap &amp; Send</strong> for instant photos.</p>
+        </div>
+        <div class="guide-step">
+          <span class="guide-num">3</span>
+          <h4>Pause &amp; Resume Anytime</h4>
+          <p>Large video uploads transfer in resumable 4 MB chunks. Tap <strong>Pause</strong> anytime and <strong>Resume</strong> right from where you stopped.</p>
+        </div>
+        <div class="guide-step">
+          <span class="guide-num">4</span>
+          <h4>Preview &amp; ZIP Download</h4>
+          <p>Files from PC appear in <strong>From PC</strong>. Tap <strong>View</strong> to preview media, or tap <strong>Download / ZIP All</strong> to save to phone Downloads.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Troubleshooting & Speed FAQ -->
+    <section id="troubleshooting" class="card">
+      <div class="section-heading" style="margin-bottom:14px;">
+        <div>
+          <h2>3. Common Questions &amp; Speed Tips</h2>
+          <p>Quick fixes for connectivity, speed, and security.</p>
+        </div>
+        <span class="pill pill-sky">FAQ</span>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Phone cannot open the QR link?</h3>
+          <p>Verify both devices are on the same Wi-Fi or Hotspot. Use the network dropdown below the QR code on PC to select your active Wi-Fi or Hotspot adapter, and allow Node.js in Windows Firewall.</p>
+        </div>
+        <div class="faq-card">
+          <h3>How do I get the fastest transfer speed?</h3>
+          <p>Use a 5 GHz Wi-Fi router or 5 GHz Hotspot for 30–80+ MB/s throughput (2.4 GHz typically runs at 5–15 MB/s). For large files from PC, use <strong>Browse PC Drives</strong> to avoid making local copies first.</p>
+        </div>
+        <div class="faq-card">
+          <h3>How does "Direct from PC" work?</h3>
+          <p>Items selected through <strong>Browse PC Drives</strong> stream straight from their original folder (e.g., <code>D:\Movies</code>). Removing them from the share list only unlinks them and never deletes your original files.</p>
+        </div>
+        <div class="faq-card">
+          <h3>How do I stay safe on shared Wi-Fi?</h3>
+          <p><strong>Approve Devices</strong> is enabled by default so unknown devices cannot connect without clicking <strong>Allow</strong> on your PC. You can also turn on the 4-digit <strong>PIN Lock</strong> for extra protection.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About, Privacy Policy & Terms -->
+    <section id="legal-info" class="card">
+      <div class="section-heading" style="margin-bottom:14px;">
+        <div>
+          <h2>4. About, Privacy Policy &amp; Terms</h2>
+          <p>Transparent local-first guarantees for PC×Mobile.</p>
+        </div>
+        <span class="pill pill-mint">100% Local</span>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Privacy Policy</h3>
+          <p>PC×Mobile collects zero analytics, ads, or telemetry. Every transfer happens strictly inside your local Wi-Fi or Hotspot network between your phone browser and your PC without contacting external servers.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Terms &amp; Conditions</h3>
+          <p>Provided free as-is for personal local transfers. Keep Device Approval or PIN Lock enabled on shared networks, and maintain backups of important files before deleting originals.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared Website Footer -->
+    <footer id="site-footer"></footer>
+  </div>
+
+  <script type="module">
+    import { initSiteChrome } from '/static/site-chrome.js';
+    initSiteChrome('guide');
+  </script>
+</body>
+</html>

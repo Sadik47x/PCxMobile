@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC×Mobile — Cozy Fast Offline File Bridge</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='4' width='40' height='40' rx='14' fill='%23FFE79A' stroke='%233C2E28' stroke-width='3'/%3E%3Ccircle cx='18' cy='21' r='2.5' fill='%233C2E28'/%3E%3Ccircle cx='30' cy='21' r='2.5' fill='%233C2E28'/%3E%3Cpath d='M19 28c2.5 2.5 7.5 2.5 10 0' fill='none' stroke='%233C2E28' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/fonts/fredoka/latin-500.css" />
+  <link rel="stylesheet" href="/fonts/fredoka/latin-600.css" />
+  <link rel="stylesheet" href="/fonts/fredoka/latin-700.css" />
+  <link rel="stylesheet" href="/fonts/nunito/latin-500.css" />
+  <link rel="stylesheet" href="/fonts/nunito/latin-600.css" />
+  <link rel="stylesheet" href="/fonts/nunito/latin-700.css" />
+  <link rel="stylesheet" href="/fonts/nunito/latin-800.css" />
+  <link rel="stylesheet" href="/static/shared.css" />
+  <style>
+    .pc-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mascot {
+      width: 64px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .approval-item {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 335px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.14rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* QR Sticker Card */
+    .qr-sticker {
+      background: var(--butter);
+      border: var(--border);
+      border-radius: 26px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      border: var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      width: 196px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 rgba(60, 46, 40, 0.14);
+    }
+
+    .qr-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .url-box {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 6px 5px 13px;
+    }
+
+    .url-text {
+      flex: 1;
+      min-width: 0;
+      font-weight: 800;
+      font-size: 0.84rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .net-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill-select {
+      flex: 1;
+      min-width: 0;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background: var(--surface-soft);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 11px;
+    }
+
+    .step-chip {
+      background: var(--surface-soft);
+      border: 1.8px solid var(--ink);
+      border-radius: 14px;
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    /* Security / PIN / Approval */
+    .sec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pin-digits {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 11px;
+      padding: 11px;
+      background: var(--taro);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+    }
+
+    .pin-digit-bubble {
+      width: 42px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      background: var(--surface-soft);
+      border: 2.5px dashed var(--ink);
+      border-radius: 24px;
+      padding: 20px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.18s var(--spring), background-color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .dropzone.drag-over {
+      background: var(--sky);
+      transform: scale(1.015);
+    }
+
+    .dropzone-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .dropzone-sub {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .tray-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--surface-soft);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .transfer-banner {
+      background: var(--berry);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .transfer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .scroll-box {
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-top: 12px;
+    }
+
+    .note-compose {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .note-input {
+      flex: 1;
+      min-width: 0;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      resize: none;
+      outline: none;
+      min-height: 44px;
+      max-height: 110px;
+    }
+
+    .note-input:focus {
+      background: var(--surface);
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .wiggle-link {
+      animation: floatGentle 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    @media (max-width: 1120px) {
+      .bento-grid {
+        grid-template-columns: 320px minmax(0, 1fr);
+      }
+      .col-right {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .bento-grid,
+      .col-right {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <!-- Persistent 3-Page Navbar -->
+    <header id="shared-navbar"></header>
+
+    <!-- Studio Live Status Bar -->
+    <div class="card topbar" style="padding:11px 18px;">
+      <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span style="font-family:'Fredoka',sans-serif; font-weight:700; font-size:1.05rem;">PC Transfer Studio</span>
+        <span id="host-name-pill" class="pill pill-butter">PC Host</span>
+        <span class="pill pill-sky">100% Offline LAN</span>
+      </div>
+
+      <div class="topbar-right">
+        <div id="device-status-pill" class="pill">
+          <span id="device-dot" class="status-dot"></span>
+          <span id="device-status-text">Waiting for Phone</span>
+        </div>
+        <div id="connected-devices-bar" style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;"></div>
+        <button id="guide-open-btn" class="btn btn-sm btn-peach" type="button">Quick Guide</button>
+      </div>
+    </div>
+
+    <!-- Pending Device Approval Pop-Up Modal -->
+    <div id="approval-modal" class="modal-backdrop hidden" style="z-index: 990;">
+      <div class="modal-card" style="max-width: 470px; text-align: center;" role="dialog" aria-modal="true" aria-label="Approve new device">
+        <div style="display:flex; justify-content:center; margin-bottom:10px;">
+          <svg width="62" height="62" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#FFE79A" stroke="#3C2E28" stroke-width="2.6"/>
+            <rect x="22" y="15" width="20" height="34" rx="6" fill="#FFD6E4" stroke="#3C2E28" stroke-width="2.4"/>
+            <rect x="25.5" y="20" width="13" height="20" rx="3" fill="#FFFFFF" stroke="#3C2E28" stroke-width="1.8"/>
+            <circle cx="30" cy="29" r="1.4" fill="#3C2E28"/>
+            <circle cx="34" cy="29" r="1.4" fill="#3C2E28"/>
+            <path d="M30.5 32.5c1 1 2 1 3 0" stroke="#3C2E28" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="32" cy="44" r="1.4" fill="#3C2E28"/>
+          </svg>
+        </div>
+        <h3 class="modal-title" style="margin-bottom:4px;">New Phone Wants to Connect!</h3>
+        <p style="margin:0 0 14px; font-size:0.86rem; color:var(--ink-soft); font-weight:700;">
+          Allow this device to send &amp; receive files on your PC?
+        </p>
+        <div id="approval-pending-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </div>
+
+    <!-- Main Bento Grid -->
+    <main class="bento-grid">
+      <!-- Column 1: QR Pairing + Security -->
+      <section class="col-stack">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM19 14v7M14 21h3"/></svg>
+              Connect Phone
+            </h2>
+            <span id="net-badge" class="pill pill-mint">Wi-Fi</span>
+          </div>
+
+          <div class="qr-sticker">
+            <div id="qr-container" class="qr-frame" aria-label="QR code to connect mobile">
+              <span>Loading QR...</span>
+            </div>
+
+            <div class="url-box">
+              <span id="share-url-text" class="url-text">http://...</span>
+              <button id="copy-url-btn" class="btn btn-sm btn-mint" type="button">Copy</button>
+            </div>
+          </div>
+
+          <div class="net-row">
+            <select id="interface-select" class="pill-select" title="Switch Wi-Fi or Hotspot adapter"></select>
+            <button id="refresh-net-btn" class="btn btn-icon btn-sky" type="button" title="Refresh network adapters">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            </button>
+          </div>
+
+          <div class="steps-strip">
+            <div class="step-chip">1. Same Wi-Fi or Hotspot</div>
+            <div class="step-chip">2. Scan QR on Phone</div>
+            <div class="step-chip">3. Send Fast &amp; Free</div>
+          </div>
+        </div>
+
+        <!-- Security Card: PIN + Device Approval -->
+        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+          <div>
+            <div class="sec-row">
+              <div>
+                <h2 class="card-title" style="margin-bottom: 2px;">PIN Lock</h2>
+                <div style="font-size: 0.77rem; color: var(--ink-soft); font-weight: 700;">Require 4 digits on mobile</div>
+              </div>
+              <button id="pin-toggle-btn" class="btn btn-sm btn-taro" type="button">Off</button>
+            </div>
+
+            <div id="pin-box" class="hidden">
+              <div class="pin-digits" id="pin-digits"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:9px; gap:8px;">
+                <span style="font-size:0.77rem; font-weight:700; color:var(--ink-soft);">Phone asks this PIN once</span>
+                <button id="pin-regen-btn" class="btn btn-sm btn-butter" type="button">New PIN</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-top:2px dashed var(--bg-dot); padding-top:12px;">
+            <div class="sec-row">
+              <div>
+                <h2 class="card-title" style="margin-bottom: 2px;">Approve Devices</h2>
+                <div style="font-size: 0.77rem; color: var(--ink-soft); font-weight: 700;">Ask before new phone enters</div>
+              </div>
+              <button id="approval-toggle-btn" class="btn btn-sm btn-taro" type="button">Off</button>
+            </div>
+            <div id="managed-devices-list" style="margin-top:8px; display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Column 2: PC -> Mobile (Outbox) -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">
+            Send to Mobile
+            <span id="outbox-count" class="pill pill-sky">0</span>
+          </h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <a id="outbox-zip-btn" class="btn btn-sm btn-mint hidden" href="/api/outbox/download-all.zip" download="PCxMobile-Outbox.zip">ZIP All</a>
+            <button id="clear-outbox-btn" class="btn btn-sm hidden" type="button">Clear All</button>
+          </div>
+        </div>
+
+        <div id="pc-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop files or folders to send to mobile">
+          <svg width="46" height="46" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <circle cx="28" cy="28" r="24" fill="#FFE79A" stroke="#3C2E28" stroke-width="2.5"/>
+            <path d="M28 16v18M21 23l7-7 7 7" stroke="#3C2E28" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 38h20" stroke="#3C2E28" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+          <div style="font-family: 'Fredoka', sans-serif; font-size: 1.04rem; font-weight: 600;">
+            Drop Files, Folders or Paste Screenshot (Ctrl+V)
+          </div>
+          <p class="dropzone-sub">No size limit · Use Browse PC Drives for giant movies &amp; folders without copying</p>
+          <div class="dropzone-actions">
+            <button id="pick-outbox-btn" class="btn btn-sm btn-sky" type="button">Choose Files</button>
+            <button id="browse-pc-btn" class="btn btn-sm btn-mint" type="button" title="Pick huge files or whole folders directly from your PC drives without making a copy">
+              Browse PC Drives (Big Files &amp; Folders)
+            </button>
+          </div>
+          <input id="outbox-file-input" type="file" multiple class="hidden" />
+        </div>
+
+        <div class="tray-toolbar">
+          <span>Auto-Clean Outbox:</span>
+          <select id="auto-expire-select" class="pill-select" style="flex:0 1 auto; padding:4px 10px;">
+            <option value="off">Keep Until Cleared</option>
+            <option value="after_download">Remove After Download</option>
+            <option value="1h">Auto-Clean After 1 Hour</option>
+          </select>
+        </div>
+
+        <div id="outbox-progress-box" class="transfer-banner hidden" style="margin-top: 10px; margin-bottom: 0; background: var(--sky);">
+          <div class="transfer-top">
+            <span id="outbox-prog-name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Queuing...</span>
+            <span id="outbox-prog-stat">0%</span>
+          </div>
+          <div class="progress-track"><div id="outbox-prog-fill" class="progress-fill"></div></div>
+        </div>
+
+        <div id="outbox-list-wrap" class="scroll-box"></div>
+      </section>
+
+      <!-- Column 3: Mobile -> PC (Inbox) + Quick Notes -->
+      <section class="col-stack col-right">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">
+              From Mobile
+              <span id="inbox-count" class="pill pill-berry">0</span>
+            </h2>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <span class="mini-tag" style="background:var(--surface-soft);">Browser Downloads</span>
+              <a id="inbox-zip-btn" class="btn btn-sm btn-sky hidden" href="/api/inbox/download-all.zip" download="PCxMobile-Inbox.zip">ZIP All</a>
+            </div>
+          </div>
+
+          <div id="inbox-progress-box" class="transfer-banner hidden">
+            <div class="transfer-top">
+              <span id="inbox-prog-name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Receiving...</span>
+              <span id="inbox-prog-stat">0% · 0 MB/s</span>
+            </div>
+            <div class="progress-track"><div id="inbox-prog-fill" class="progress-fill"></div></div>
+          </div>
+
+          <div id="inbox-list-wrap" class="scroll-box" style="margin-top: 0;"></div>
+        </div>
+
+        <!-- Quick Notes / Links Bridge -->
+        <div class="card">
+          <div class="card-head" style="margin-bottom: 10px;">
+            <h2 class="card-title">
+              Quick Notes &amp; Links
+              <span id="notes-count" class="pill pill-peach">0</span>
+            </h2>
+          </div>
+
+          <div class="note-compose">
+            <textarea id="note-input" class="note-input" rows="1" placeholder="Type or paste a link/note for Phone..."></textarea>
+            <button id="send-note-btn" class="btn btn-peach" type="button">Send</button>
+          </div>
+
+          <div id="notes-list" class="notes-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Website Footer -->
+    <footer id="site-footer"></footer>
+  </div>
+
+  <script type="module" src="/static/pc.js"></script>
+</body>
+</html>
