@@ -18,7 +18,12 @@ function peerGroupKey(peer) {
   return `${peer.ip}::${peer.deviceName}`;
 }
 
-export async function createServerContext({ rootDir, basePort = 4321, maxPortFallbacks = 15 }) {
+export async function createServerContext({
+  rootDir,
+  dataDir = rootDir,
+  basePort = 4321,
+  maxPortFallbacks = 15,
+}) {
   const publicDir = path.join(rootDir, 'public');
   const fredokaDir = path.join(rootDir, 'node_modules', '@fontsource', 'fredoka');
   const nunitoDir = path.join(rootDir, 'node_modules', '@fontsource', 'nunito');
@@ -30,8 +35,8 @@ export async function createServerContext({ rootDir, basePort = 4321, maxPortFal
   server.headersTimeout = 60_000;
 
   const wss = new WebSocketServer({ server, path: '/ws' });
-  const config = new AppConfig(rootDir);
-  const vault = new FileVault(rootDir);
+  const config = new AppConfig(dataDir);
+  const vault = new FileVault(dataDir);
   const pinManager = new PinManager();
   const approvalManager = new DeviceApprovalManager();
 

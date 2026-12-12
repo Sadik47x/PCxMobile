@@ -64,9 +64,15 @@ npm test
 
 Runs the built-in `node:test` unit and integration suite in `tests/app.test.js` covering security controls, resumable chunked uploads, HTTP `206` range downloads, streaming ZIP bundles, WebSocket sync, and disconnect/deduplication flows.
 
-## Deployment Note
+## Deployment & Desktop Packaging
 
-Because `PCxMobile` serves files directly from your local filesystem over your LAN without internet, it runs on the host PC itself rather than a remote cloud server. To distribute it to other users, share the repository or package it as a standalone desktop executable (for example via Node Single Executable Applications or Electron) with a static download page hosted on GitHub Pages or Vercel.
+- **Build Windows Installer (`.exe`):**
+  ```bash
+  npm run build:exe
+  ```
+  Produces `dist/PCxMobile-Setup-1.0.0.exe` (Electron + Node host server writing user data to `%APPDATA%/PCxMobile`).
+- **Static Download Website (`docs/index.html`):**
+  Ready for **GitHub Pages** (`Settings → Pages → main /docs`) or **Vercel** (`vercel.json` points directly to `docs/`).
 
 ## License
 
